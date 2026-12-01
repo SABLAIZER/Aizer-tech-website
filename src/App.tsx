@@ -1,11 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import { MessageCircle } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
-import { AdminInboxModal } from './components/AdminInboxModal';
 import { BookCallSection } from './components/BookCallSection';
-import { ClientPortalPage } from './components/ClientPortalPage';
 import { ClientSuccessSection } from './components/ClientSuccessSection';
 import { ContactSection } from './components/ContactSection';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -40,6 +38,18 @@ import {
   trackUniqueDailyVisit,
   upsertRegisteredUserProfile,
 } from './utils/visitorTracker';
+
+const AdminInboxModal = lazy(() =>
+  import('./components/AdminInboxModal').then((m) => ({
+    default: m.AdminInboxModal,
+  }))
+);
+
+const ClientPortalPage = lazy(() =>
+  import('./components/ClientPortalPage').then((m) => ({
+    default: m.ClientPortalPage,
+  }))
+);
 
 const THEME_STORAGE_KEY = 'aizer-theme';
 const LIVE_CMS_CACHE_KEY = 'aizer_live_website_cache_v3';
@@ -596,150 +606,152 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ErrorBoundary>
-        {inboxOpen ? (
-          <AdminInboxModal
-            open={true}
-            fullPage={true}
-            liveCms={liveCms}
-            studioSettings={studioSettings}
-            onClose={handleCloseInbox}
-          />
-        ) : portalOpen && authUser && authUser.emailVerified ? (
-          <ClientPortalPage
-            user={authUser}
-            userProfile={userProfile}
-            cms={liveCms}
-            studioSettings={studioSettings}
-            initialTab={portalInitialTab}
-            onBackToSite={closeMyAccount}
-            onJumpToSection={(sectionId) => {
-              closeMyAccount();
-              window.setTimeout(() => scrollToSection(sectionId), 80);
-            }}
-            onSavePhone={async (phone) => {
-              await saveUserPhoneAndMarkPrompted(authUser.uid, phone);
-            }}
-            onLogout={handleClientLogout}
-          />
-        ) : (
-          <div className="min-h-screen bg-canvas text-ink transition-colors duration-200">
-            <Navbar
-              authUser={authUser}
+        <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
+          {inboxOpen ? (
+            <AdminInboxModal
+              open={true}
+              fullPage={true}
+              liveCms={liveCms}
+              studioSettings={studioSettings}
+              onClose={handleCloseInbox}
+            />
+          ) : portalOpen && authUser && authUser.emailVerified ? (
+            <ClientPortalPage
+              user={authUser}
               userProfile={userProfile}
-              onNavigateContact={() => handleGatedQuote()}
-              onOpenLogin={() => handleOpenLoginOnly('login')}
-              onOpenMyAccount={() =>
-                requireAuthThen('my-account', () => openMyAccount('chat'))
-              }
-              onLogout={handleClientLogout}
-              onChatWithUs={handleGatedChat}
-            />
-
-            <main>
-              <Hero
-                cms={liveCms}
-                loading={cmsLoading}
-                isLoggedIn={isLoggedIn}
-                onStartProject={() => handleGatedQuote()}
-                onChatWithUs={handleGatedChat}
-                onExplorePortfolio={() => scrollToSection('portfolio')}
-              />
-
-              <ServicesSection
-                cms={liveCms}
-                loading={cmsLoading}
-                isLoggedIn={isLoggedIn}
-                onSelectService={handleGatedQuote}
-                onChatWithUs={handleGatedChat}
-              />
-
-              <FoodAppShowcase
-                cms={liveCms}
-                loading={cmsLoading}
-                isLoggedIn={isLoggedIn}
-                onBuildSimilarFoodApp={handleBuildFoodApp}
-                onRequestPortfolioProject={handleRequestPortfolioProject}
-              />
-
-              <ProcessSection />
-
-              <FounderSection
-                cms={liveCms}
-                loading={cmsLoading}
-                isLoggedIn={isLoggedIn}
-              />
-
-              <ClientSuccessSection
-                testimonials={testimonials}
-                loading={testimonialsLoading}
-                onStartProject={() => handleGatedQuote()}
-              />
-
-              <BookCallSection
-                cms={liveCms}
-                workingHours={studioSettings.workingHours}
-                authUser={authUser}
-                userProfile={userProfile}
-                onRequireLogin={(reason) => handleOpenLoginOnly(reason)}
-              />
-
-              <ContactSection
-                cms={liveCms}
-                studioSettings={studioSettings}
-                selectedService={selectedService}
-                selectedBudget={selectedBudget}
-                authUser={authUser}
-                userProfile={userProfile}
-                onChangeService={setSelectedService}
-                onChangeBudget={setSelectedBudget}
-                onRequireLogin={(reason) => handleOpenLoginOnly(reason)}
-                onOpenMyAccount={(tab) => openMyAccount(tab || 'chat')}
-              />
-            </main>
-
-            <Footer
-              theme={theme}
               cms={liveCms}
-              isLoggedIn={isLoggedIn}
-              onChangeTheme={setTheme}
-              onChatWithUs={handleGatedChat}
+              studioSettings={studioSettings}
+              initialTab={portalInitialTab}
+              onBackToSite={closeMyAccount}
+              onJumpToSection={(sectionId) => {
+                closeMyAccount();
+                window.setTimeout(() => scrollToSection(sectionId), 80);
+              }}
+              onSavePhone={async (phone) => {
+                await saveUserPhoneAndMarkPrompted(authUser.uid, phone);
+              }}
+              onLogout={handleClientLogout}
             />
+          ) : (
+            <div className="min-h-screen bg-canvas text-ink transition-colors duration-200">
+              <Navbar
+                authUser={authUser}
+                userProfile={userProfile}
+                onNavigateContact={() => handleGatedQuote()}
+                onOpenLogin={() => handleOpenLoginOnly('login')}
+                onOpenMyAccount={() =>
+                  requireAuthThen('my-account', () => openMyAccount('chat'))
+                }
+                onLogout={handleClientLogout}
+                onChatWithUs={handleGatedChat}
+              />
 
-            {/* Compact Floating iOS Glass Chat With Us Quick Action (Strictly Login-Gated) */}
-            <button
-              type="button"
-              onClick={handleGatedChat}
-              aria-label="Chat With Us"
-              className="haptic-tap fixed bottom-5 right-5 z-30 h-11 px-4 rounded-full bg-[#25D366]/90 backdrop-blur-xl border border-white/25 text-[#070708] text-xs font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_32px_-8px_rgba(37,211,102,0.45)] hover:bg-[#2EE372] inline-flex items-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Chat With Us</span>
-            </button>
-          </div>
-        )}
+              <main>
+                <Hero
+                  cms={liveCms}
+                  loading={cmsLoading}
+                  isLoggedIn={isLoggedIn}
+                  onStartProject={() => handleGatedQuote()}
+                  onChatWithUs={handleGatedChat}
+                  onExplorePortfolio={() => scrollToSection('portfolio')}
+                />
 
-        <LoginGateModal
-          open={loginModalOpen}
-          reason={loginReason}
-          authError={loginError}
-          onGoogleLogin={handleGooglePopupLogin}
-          onClose={() => {
-            setLoginModalOpen(false);
-            pendingActionRef.current = null;
-            closeMyAccount();
-          }}
-        />
+                <ServicesSection
+                  cms={liveCms}
+                  loading={cmsLoading}
+                  isLoggedIn={isLoggedIn}
+                  onSelectService={handleGatedQuote}
+                  onChatWithUs={handleGatedChat}
+                />
 
-        <FirstLoginPhoneModal
-          open={phonePromptOpen && !inboxOpen}
-          userName={
-            userProfile?.name ||
-            authUser?.displayName?.split(' ')[0] ||
-            'there'
-          }
-          onSavePhone={handleSaveFirstLoginPhone}
-          onSkip={handleSkipFirstLoginPhone}
-        />
+                <FoodAppShowcase
+                  cms={liveCms}
+                  loading={cmsLoading}
+                  isLoggedIn={isLoggedIn}
+                  onBuildSimilarFoodApp={handleBuildFoodApp}
+                  onRequestPortfolioProject={handleRequestPortfolioProject}
+                />
+
+                <ProcessSection />
+
+                <FounderSection
+                  cms={liveCms}
+                  loading={cmsLoading}
+                  isLoggedIn={isLoggedIn}
+                />
+
+                <ClientSuccessSection
+                  testimonials={testimonials}
+                  loading={testimonialsLoading}
+                  onStartProject={() => handleGatedQuote()}
+                />
+
+                <BookCallSection
+                  cms={liveCms}
+                  workingHours={studioSettings.workingHours}
+                  authUser={authUser}
+                  userProfile={userProfile}
+                  onRequireLogin={(reason) => handleOpenLoginOnly(reason)}
+                />
+
+                <ContactSection
+                  cms={liveCms}
+                  studioSettings={studioSettings}
+                  selectedService={selectedService}
+                  selectedBudget={selectedBudget}
+                  authUser={authUser}
+                  userProfile={userProfile}
+                  onChangeService={setSelectedService}
+                  onChangeBudget={setSelectedBudget}
+                  onRequireLogin={(reason) => handleOpenLoginOnly(reason)}
+                  onOpenMyAccount={(tab) => openMyAccount(tab || 'chat')}
+                />
+              </main>
+
+              <Footer
+                theme={theme}
+                cms={liveCms}
+                isLoggedIn={isLoggedIn}
+                onChangeTheme={setTheme}
+                onChatWithUs={handleGatedChat}
+              />
+
+              {/* Compact Floating iOS Glass Chat With Us Quick Action (Strictly Login-Gated) */}
+              <button
+                type="button"
+                onClick={handleGatedChat}
+                aria-label="Chat With Us"
+                className="haptic-tap fixed bottom-5 right-5 z-30 h-11 px-4 rounded-full bg-[#25D366]/90 backdrop-blur-xl border border-white/25 text-[#070708] text-xs font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_32px_-8px_rgba(37,211,102,0.45)] hover:bg-[#2EE372] inline-flex items-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat With Us</span>
+              </button>
+            </div>
+          )}
+
+          <LoginGateModal
+            open={loginModalOpen}
+            reason={loginReason}
+            authError={loginError}
+            onGoogleLogin={handleGooglePopupLogin}
+            onClose={() => {
+              setLoginModalOpen(false);
+              pendingActionRef.current = null;
+              closeMyAccount();
+            }}
+          />
+
+          <FirstLoginPhoneModal
+            open={phonePromptOpen && !inboxOpen}
+            userName={
+              userProfile?.name ||
+              authUser?.displayName?.split(' ')[0] ||
+              'there'
+            }
+            onSavePhone={handleSaveFirstLoginPhone}
+            onSkip={handleSkipFirstLoginPhone}
+          />
+        </Suspense>
       </ErrorBoundary>
     </MotionConfig>
   );
