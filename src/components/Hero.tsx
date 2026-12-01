@@ -120,9 +120,11 @@ export const Hero: React.FC<HeroProps> = ({
                 {hero.heroTitle}
               </h1>
 
-              <p className="text-[15px] sm:text-base lg:text-lg text-ink-secondary leading-relaxed max-w-2xl mb-8 sm:mb-10">
-                {displayedSubtitle}
-              </p>
+<p 
+className="text-[15px] sm:text-base lg:text-lg text-ink-secondary leading-relaxed max-w-2xl mb-8 sm:mb-10"
+>
+  {displayedSubtitle}
+</p>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
