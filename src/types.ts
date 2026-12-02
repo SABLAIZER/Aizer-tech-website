@@ -292,7 +292,7 @@ export const THEME_OPTIONS: { id: ThemeMode; label: string; swatch: string }[] =
 ];
 
 export const AIZER_LOGO_URL = '/src/assets/images/aizer_tech_logo_1795274765292.jpg';
-export const FOUNDER_PORTRAIT_URL = '/assets/aistudio/IMG_1725_008ca0a8.webp';
+export const FOUNDER_PORTRAIT_URL = '/assets/aistudio/IMG_1725_008ca0a8.WEBP';
 
 export const WHATSAPP_NUMBER = '233276335736';
 export const WHATSAPP_DISPLAY = '+233 27 633 5736';
