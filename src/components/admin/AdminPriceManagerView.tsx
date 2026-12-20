@@ -96,7 +96,7 @@ export const AdminPriceManagerView: React.FC<AdminPriceManagerViewProps> = ({
   const heroWebPrice =
     liveCms.hero.heroWebsitePrice !== undefined
       ? liveCms.hero.heroWebsitePrice
-      : webService?.startingPrice || 'From GHS 600';
+      : webService?.startingPrice || 'From GHS 300';
   const heroAppPrice =
     liveCms.hero.heroAppPrice !== undefined
       ? liveCms.hero.heroAppPrice

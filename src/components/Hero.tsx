@@ -34,7 +34,7 @@ export const Hero: React.FC<HeroProps> = ({
   const webRateLabel =
     hero.heroWebsitePrice !== undefined
       ? hero.heroWebsitePrice
-      : webService?.startingPrice || 'From GHS 600';
+      : webService?.startingPrice || 'From GHS 300';
   const mobileRateLabel =
     hero.heroAppPrice !== undefined
       ? hero.heroAppPrice

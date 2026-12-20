@@ -691,7 +691,7 @@ export const AdminWebsiteControlView: React.FC<AdminWebsiteControlViewProps> = (
                           e.target.value
                         )
                       }
-                      placeholder="From GHS 600"
+                      placeholder="From GHS 300"
                       className="w-full rounded-2xl bg-[#121215] border border-white/12 px-4 py-2.5 text-sm font-mono-tabular text-[#FFD700] focus:outline-none focus:border-[#D4AF37]"
                     />
                   </div>

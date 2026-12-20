@@ -32,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({
   const rawWebRate =
     cms.hero.heroWebsitePrice !== undefined
       ? cms.hero.heroWebsitePrice
-      : webService?.startingPrice || 'From GHS 600';
+      : webService?.startingPrice || 'From GHS 300';
   const rawMobileRate =
     cms.hero.heroAppPrice !== undefined
       ? cms.hero.heroAppPrice

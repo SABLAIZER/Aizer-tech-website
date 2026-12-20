@@ -190,7 +190,7 @@ export const AdminInboxModal: React.FC<AdminInboxModalProps> = ({
   const [projClientName, setProjClientName] = useState('');
   const [projClientPhone, setProjClientPhone] = useState('');
   const [projService, setProjService] = useState('Business Website');
-  const [projAmount, setProjAmount] = useState('600');
+  const [projAmount, setProjAmount] = useState('300');
   const [projStatus, setProjStatus] = useState<'in_progress' | 'done'>('in_progress');
   const [projNotes, setProjNotes] = useState('');
   const [creatingProject, setCreatingProject] = useState(false);
@@ -1035,7 +1035,7 @@ export const AdminInboxModal: React.FC<AdminInboxModalProps> = ({
       setProjTitle('');
       setProjClientName('');
       setProjClientPhone('');
-      setProjAmount('600');
+      setProjAmount('300');
       setProjStatus('in_progress');
       setProjNotes('');
       setNewProjectModalOpen(false);

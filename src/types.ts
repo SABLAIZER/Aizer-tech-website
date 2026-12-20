@@ -1,11 +1,11 @@
 export type ServiceType =
-  | 'Business Website (from GHS 600)'
+  | 'Business Website (from GHS 300)'
   | 'Mobile App (from GHS 1,500)'
   | 'Food App / Custom Platform'
   | 'Consulting & UI/UX';
 
 export type BudgetTier =
-  | 'GHS 600 - 1,500'
+  | 'GHS 300 - 1,500'
   | 'GHS 1,500 - 2,500'
   | 'GHS 2,500 - 5,000'
   | 'GHS 5,000+';
@@ -350,14 +350,14 @@ export function formatAutoReplyTemplate(
 }
 
 export const SERVICE_OPTIONS: ServiceType[] = [
-  'Business Website (from GHS 600)',
+  'Business Website (from GHS 300)',
   'Mobile App (from GHS 1,500)',
   'Food App / Custom Platform',
   'Consulting & UI/UX',
 ];
 
 export const BUDGET_OPTIONS: BudgetTier[] = [
-  'GHS 600 - 1,500',
+  'GHS 300 - 1,500',
   'GHS 1,500 - 2,500',
   'GHS 2,500 - 5,000',
   'GHS 5,000+',
@@ -400,7 +400,7 @@ export const DEFAULT_STUDIO_SETTINGS: StudioSettings = {
   heroHeadline: 'Luxury digital products engineered for modern businesses.',
   heroSubheadline: VISITOR_HERO_SUBTITLE,
   announcementBanner: '',
-  websiteStartingPrice: 'From GHS 600',
+  websiteStartingPrice: 'From GHS 300',
   mobileStartingPrice: 'From GHS 1,500',
   brandingStartingPrice: 'Project Based',
   whatsappNumber: WHATSAPP_NUMBER,
@@ -436,7 +436,7 @@ export const DEFAULT_CMS_SERVICES: CmsServiceItem[] = [
     name: 'Website Development',
     description:
       'Bespoke company websites, flagship landing pages, and digital storefronts built to establish immediate trust and convert Accra & global visitors into paying clients.',
-    startingPrice: 'From GHS 600',
+    startingPrice: 'From GHS 300',
     deliveryTime: '7 Days',
     visible: true,
     featured: true,

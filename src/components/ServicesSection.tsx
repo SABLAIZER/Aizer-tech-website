@@ -35,13 +35,13 @@ function mapServiceToBookingArgs(service: CmsServiceItem): {
   }
   if (n.includes('web') || n.includes('site')) {
     return {
-      serviceType: 'Business Website (from GHS 600)',
-      defaultBudget: 'GHS 600 - 1,500',
+      serviceType: 'Business Website (from GHS 300)',
+      defaultBudget: 'GHS 300 - 1,500',
     };
   }
   return {
     serviceType: 'Consulting & UI/UX',
-    defaultBudget: 'GHS 600 - 1,500',
+    defaultBudget: 'GHS 300 - 1,500',
   };
 }
 

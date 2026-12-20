@@ -52,7 +52,7 @@ const ClientPortalPage = lazy(() =>
 );
 
 const THEME_STORAGE_KEY = 'aizer-theme';
-const LIVE_CMS_CACHE_KEY = 'aizer_live_website_cache_v3';
+const LIVE_CMS_CACHE_KEY = 'aizer_live_website_cache_v4';
 
 function getInitialTheme(): ThemeMode {
   try {
@@ -122,10 +122,10 @@ export default function App() {
   const initialCache = getCachedLiveCms();
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [selectedService, setSelectedService] = useState<ServiceType>(
-    'Business Website (from GHS 600)'
+    'Business Website (from GHS 300)'
   );
   const [selectedBudget, setSelectedBudget] =
-    useState<BudgetTier>('GHS 600 - 1,500');
+    useState<BudgetTier>('GHS 300 - 1,500');
   const [inboxOpen, setInboxOpen] = useState<boolean>(isAdminUrlRequested);
   const [portalOpen, setPortalOpen] = useState<boolean>(false);
   const [portalInitialTab, setPortalInitialTab] = useState<
@@ -569,7 +569,7 @@ export default function App() {
       handleGatedQuote('Food App / Custom Platform', 'GHS 1,500 - 2,500');
       return;
     }
-    handleGatedQuote('Business Website (from GHS 600)', 'GHS 600 - 1,500');
+    handleGatedQuote('Business Website (from GHS 300)', 'GHS 300 - 1,500');
   };
 
   const handleSaveFirstLoginPhone = async (phone: string) => {
